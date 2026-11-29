@@ -4,7 +4,7 @@
   register: rke2_binary
 
 - name: Install RKE2 server from the RKE2 RPM repo
-  ansible.builtin.shell: curl -sfL https://get.rke2.io | sh -
+  ansible.builtin.shell: set -o pipefail; curl -sfL https://get.rke2.io | sh -
   args:
     executable: /bin/bash
   environment:
