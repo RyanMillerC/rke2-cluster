@@ -6,9 +6,6 @@ the cluster (VMs, OS, RKE2, kube-vip, Cilium, and Argo CD itself); from
 there, [rke2-gitops](https://github.com/RyanMillerC/rke2-gitops) owns
 everything Argo CD deploys on top (platform config and apps).
 
-See [`PLAN.md`](PLAN.md) for the full design doc - architecture decisions,
-network plan, build sequence, and acceptance tests.
-
 ## Environments
 
 | | Sandbox (now) | Lab (later) |
@@ -22,7 +19,8 @@ inventory and `group_vars`.
 
 ## Prerequisites
 
-- Ansible core 2.21+ with the `community.general` collection
+- Ansible core 2.21+ with the `community.general` and
+  `ansible.posix` collections
 - An Ansible Vault password at `~/ansible/rke2-cluster-vault.pw` (or pass
   `VAULT_PASS_FILE=<path>` to `make`)
 - A vault at `~/ansible/rke2-cluster-vault.yml` (or pass `VAULT_FILE=<path>`),
