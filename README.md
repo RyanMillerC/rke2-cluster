@@ -46,7 +46,8 @@ make kubeconfig      # fetch KUBECONFIG, pointed at the API VIP
 
 `sandbox-create` is **not** idempotent - it errors if the VMs already exist
 (run `make sandbox-delete` first for a clean rebuild). `configure` **is**
-idempotent - safe to rerun against a live cluster.
+idempotent - safe to rerun against a live cluster. A `config.yaml` change
+restarts `rke2-server`, one node at a time.
 
 ## Layout
 

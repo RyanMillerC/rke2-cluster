@@ -7,5 +7,7 @@
 - name: Write RKE2 config, kube-vip, and Cilium manifests
   hosts: rke2_cluster
   become: true
+  # One node at a time, so a restart never costs etcd quorum and a failure stops the rollout.
+  serial: 1
   roles:
     - rke2_config

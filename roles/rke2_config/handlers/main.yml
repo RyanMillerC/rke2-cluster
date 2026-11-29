@@ -1,0 +1,3 @@
+# try-restart does nothing if the service isn't running (first install).
+- name: restart rke2-server
+  ansible.builtin.command: systemctl try-restart rke2-server
