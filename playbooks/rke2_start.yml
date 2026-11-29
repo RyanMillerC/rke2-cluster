@@ -13,5 +13,7 @@
 - name: Join servers 2 and 3 through the API VIP
   hosts: rke2_cluster:!rke2_first_server
   become: true
+  # etcd takes new members one at a time.
+  serial: 1
   roles:
     - rke2_start
