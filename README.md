@@ -49,6 +49,9 @@ make kubeconfig      # fetch KUBECONFIG, pointed at the API VIP
 idempotent - safe to rerun against a live cluster. A `config.yaml` change
 restarts `rke2-server`, one node at a time.
 
+`rke2_version` applies at install only; changing it does not upgrade a running
+cluster. Upgrades will go through `system-upgrade-controller` (not set up yet).
+
 ## Layout
 
 - `hyperv/` - PowerShell scripts run on `beef.taco.moe` to create/delete the

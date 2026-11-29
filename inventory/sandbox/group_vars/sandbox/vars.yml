@@ -29,6 +29,7 @@ rhsm_password: REPLACED_BY_ANSIBLE_VAULT
 
 # Latest v1.36 release as of 2026-11-16 (PLAN.md pins the RKE2 Config
 # decision to v1.36 or later) - check for newer v1.36.x patches before reuse.
+# Used at install only. Upgrades go through system-upgrade-controller.
 rke2_version: "v1.36.6+rke2r1"
 
 # Network Plan in PLAN.md.
