@@ -2,4 +2,16 @@
 # AWS KMS, Synology CSI, and cert-manager DNS secrets as static manifests so
 # RKE2's own deploy controller applies them, same mechanism roles/argocd
 # uses to bootstrap Argo CD.
+- name: Check secrets came from the vault
+  ansible.builtin.assert:
+    that: lookup('vars', item) != 'REPLACED_BY_ANSIBLE_VAULT'
+    fail_msg: "{{ item }} is still a placeholder - pass -e @<vault file>"
+    quiet: true
+  loop:
+    - vault_aws_kms_access_key_id
+    - vault_aws_kms_secret_access_key
+    - synology_csi_username
+    - synology_csi_password
+    - cert_manager_dns_aws_access_key_id
+    - cert_manager_dns_aws_secret_access_key
 - import_tasks: bootstrap_secrets.yml

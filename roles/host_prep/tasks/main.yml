@@ -1,6 +1,14 @@
 # Host Prep (RHEL) - see PLAN.md. Order matters: subscription must land
 # before any dnf install, and RKE2 install is last since it's the handoff
 # point to RKE2 Config (not this role's job).
+- name: Check secrets came from the vault
+  ansible.builtin.assert:
+    that: lookup('vars', item) != 'REPLACED_BY_ANSIBLE_VAULT'
+    fail_msg: "{{ item }} is still a placeholder - pass -e @<vault file>"
+    quiet: true
+  loop:
+    - rhsm_username
+    - rhsm_password
 - import_tasks: subscription.yml
 - import_tasks: packages.yml
 - import_tasks: selinux.yml

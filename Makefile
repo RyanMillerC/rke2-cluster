@@ -1,8 +1,8 @@
 HOST := beef.taco.moe
 SSH := ssh -o RemoteCommand=none ${HOST}
 REMOTE_TMP := C:\Users\Ryan\AppData\Local\Temp\rke2-sandbox
-VAULT_PASS_FILE := ${HOME}/.rke2-vault-pass
-VAULT_FILE := inventory/sandbox/group_vars/sandbox/vault.yml
+VAULT_PASS_FILE := ${HOME}/ansible/rke2-cluster-vault.pw
+VAULT_FILE := ${HOME}/ansible/rke2-cluster-vault.yml
 
 .PHONY: help
 help:
@@ -10,6 +10,7 @@ help:
 	@echo
 	@echo "   HOST:            ${HOST}"
 	@echo "   VAULT_PASS_FILE: ${VAULT_PASS_FILE}"
+	@echo "   VAULT_FILE:      ${VAULT_FILE}"
 	@echo
 	@echo "========================================================================================="
 	@echo
@@ -27,13 +28,10 @@ help:
 	@echo
 	@echo "========================================================================================="
 
-# Render per-node kickstart files from inventory. Doesn't use any vault
-# vars itself, but Ansible loads all of group_vars/sandbox/ (including the
-# encrypted vault.yml) for any host in rke2_cluster, so the vault password
-# is still required.
+# Render per-node kickstart files from inventory
 .PHONY: render-kickstarts
 render-kickstarts:
-	ansible-playbook -i inventory/sandbox/hosts.yml kickstart/render_kickstarts.yml --vault-password-file ${VAULT_PASS_FILE}
+	ansible-playbook -i inventory/sandbox/hosts.yml kickstart/render_kickstarts.yml
 
 # Create and start the pico-1/2/3 sandbox VMs on HOST, then block until
 # they answer SSH - a VM existing isn't the same as Ansible being able to
@@ -59,12 +57,9 @@ sandbox-delete:
 # own, so this is a single ansible call, not a shell loop. (Host key checking
 # for the fresh-every-rebuild sandbox nodes is disabled in group_vars, not
 # here, so every ansible/ansible-playbook call against them is covered.)
-# Doesn't use any vault vars itself, but Ansible loads all of
-# group_vars/sandbox/ (including the encrypted vault.yml) for any host in
-# rke2_cluster, so the vault password is still required.
 .PHONY: sandbox-wait
 sandbox-wait:
-	ansible -i inventory/sandbox/hosts.yml rke2_cluster -m wait_for_connection -a "timeout=600" --vault-password-file ${VAULT_PASS_FILE}
+	ansible -i inventory/sandbox/hosts.yml rke2_cluster -m wait_for_connection -a "timeout=600"
 
 # Configure the OS, RKE2, and Argo CD end-to-end on the sandbox nodes: Host
 # Prep, RKE2 Config, RKE2 Start, and the Argo CD bootstrap in sequence
@@ -72,11 +67,11 @@ sandbox-wait:
 # Ready. Idempotent - safe to rerun against nodes fresh out of
 # `sandbox-create` or against an already-configured cluster. Depends on
 # `sandbox-wait` since nodes fresh out of `sandbox-create` aren't reachable
-# yet. Reads the Ansible Vault password from VAULT_PASS_FILE (see
-# inventory/sandbox/group_vars/sandbox/vault.yml).
+# yet. Loads secrets from VAULT_FILE, decrypted with the password in
+# VAULT_PASS_FILE.
 .PHONY: configure
 configure: sandbox-wait
-	ansible-playbook -i inventory/sandbox/hosts.yml playbooks/cluster.yml --vault-password-file ${VAULT_PASS_FILE}
+	ansible-playbook -i inventory/sandbox/hosts.yml playbooks/cluster.yml -e @${VAULT_FILE} --vault-password-file ${VAULT_PASS_FILE}
 	${MAKE} cluster-wait
 
 # Block until all RKE2 nodes report Ready - confirms the cluster actually
@@ -84,14 +79,14 @@ configure: sandbox-wait
 # after a node reboot too.
 .PHONY: cluster-wait
 cluster-wait:
-	ansible-playbook -i inventory/sandbox/hosts.yml playbooks/cluster_wait.yml --vault-password-file ${VAULT_PASS_FILE}
+	ansible-playbook -i inventory/sandbox/hosts.yml playbooks/cluster_wait.yml
 
 # Fetch the admin kubeconfig from the first server and write it to
 # KUBECONFIG at the repo root (gitignored), with the server URL rewritten
 # from the node's loopback address to the API VIP FQDN.
 .PHONY: kubeconfig
 kubeconfig:
-	ansible-playbook -i inventory/sandbox/hosts.yml playbooks/kubeconfig.yml --vault-password-file ${VAULT_PASS_FILE}
+	ansible-playbook -i inventory/sandbox/hosts.yml playbooks/kubeconfig.yml
 
 # Decrypt the Ansible Vault file into $EDITOR and re-encrypt it on save
 .PHONY: vault-edit

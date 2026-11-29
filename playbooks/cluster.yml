@@ -8,7 +8,7 @@
 # live cluster is safe. Assumes the nodes already answer SSH - run
 # `make sandbox-wait` first after a rebuild.
 #
-# Usage: ansible-playbook -i inventory/sandbox/hosts.yml playbooks/cluster.yml --vault-password-file ~/.rke2-vault-pass
+# Usage: ansible-playbook -i inventory/sandbox/hosts.yml playbooks/cluster.yml -e @$HOME/ansible/rke2-cluster-vault.yml --vault-password-file ~/ansible/rke2-cluster-vault.pw
 
 - import_playbook: host_prep.yml
 - import_playbook: rke2_config.yml

@@ -1,5 +1,12 @@
 # RKE2 Config (PLAN.md) - written to disk before RKE2's first start. This
 # role never starts rke2-server; that's Build Sequence step 4.
+- name: Check secrets came from the vault
+  ansible.builtin.assert:
+    that: lookup('vars', item) != 'REPLACED_BY_ANSIBLE_VAULT'
+    fail_msg: "{{ item }} is still a placeholder - pass -e @<vault file>"
+    quiet: true
+  loop:
+    - rke2_token
 - import_tasks: config.yml
 - import_tasks: kube_vip.yml
 - import_tasks: cilium.yml

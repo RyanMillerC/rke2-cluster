@@ -23,10 +23,16 @@ inventory and `group_vars`.
 ## Prerequisites
 
 - Ansible core 2.21+ with the `community.general` collection
-- An Ansible Vault password at `~/.rke2-vault-pass` (or pass
-  `VAULT_PASS_FILE=<path>` to `make`), protecting
-  `inventory/sandbox/group_vars/sandbox/vault.yml` (RHSM credentials, RKE2
-  join token)
+- An Ansible Vault password at `~/ansible/rke2-cluster-vault.pw` (or pass
+  `VAULT_PASS_FILE=<path>` to `make`)
+- A vault at `~/ansible/rke2-cluster-vault.yml` (or pass `VAULT_FILE=<path>`),
+  encrypted with that password. It is not in git; create it with
+  `ansible-vault create` and define:
+  `rhsm_username`, `rhsm_password`, `rke2_token`,
+  `vault_aws_kms_access_key_id`, `vault_aws_kms_secret_access_key`,
+  `synology_csi_username`, `synology_csi_password`,
+  `cert_manager_dns_aws_access_key_id`,
+  `cert_manager_dns_aws_secret_access_key`
 - SSH access to `beef.taco.moe`, the Hyper-V host (sandbox VM lifecycle only)
 
 ## Usage
@@ -48,8 +54,8 @@ idempotent - safe to rerun against a live cluster.
   sandbox VMs
 - `kickstart/` - RHEL kickstart template and per-node rendered output,
   delivered via OEMDRV
-- `inventory/sandbox/` - Ansible inventory, group/host vars, and the
-  encrypted vault for the `pico` environment
+- `inventory/sandbox/` - Ansible inventory and group/host vars for the `pico`
+  environment
 - `roles/`, `playbooks/` - Ansible: Host Prep, RKE2 Config, RKE2 Start, Argo
   CD bootstrap
 - `Makefile` - the only interface meant for day-to-day use; wraps the above

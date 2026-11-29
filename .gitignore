@@ -1,1 +1,2 @@
 KUBECONFIG
+inventory/sandbox/group_vars/sandbox/vault.yml

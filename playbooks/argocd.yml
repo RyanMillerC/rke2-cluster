@@ -7,7 +7,7 @@
 # before argocd_git_repo_url is set to a real repo; the root Application
 # just sits in a sync-error state until then.
 #
-# Usage: ansible-playbook -i inventory/sandbox/hosts.yml playbooks/argocd.yml --vault-password-file ~/.rke2-vault-pass
+# Usage: ansible-playbook -i inventory/sandbox/hosts.yml playbooks/argocd.yml
 
 - name: Bootstrap Argo CD
   hosts: rke2_cluster
