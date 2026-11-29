@@ -30,9 +30,9 @@ $KickstartDir = $PSScriptRoot
 
 $Nodes = @("pico-1.taco.moe", "pico-2.taco.moe", "pico-3.taco.moe")
 
-# Fixed MACs (Hyper-V's own OUI, last octet matching each node's static IP
-# .91/.92/.93) so the UniFi DHCP reservations survive delete/recreate cycles
-# instead of needing to be redone every time.
+# Fixed MACs (Hyper-V's own OUI) so the UniFi DHCP reservations
+# (.81/.82/.83) survive delete/recreate cycles instead of needing to be redone
+# every time. The MAC's last octet does not match the IP.
 $Macs = @{
     "pico-1.taco.moe" = "00155D010091"
     "pico-2.taco.moe" = "00155D010092"
