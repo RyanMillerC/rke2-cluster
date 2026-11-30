@@ -10,7 +10,7 @@
     dest: /var/lib/rancher/rke2/server/manifests/argocd.yaml
     mode: "0644"
 
-- name: Write Argo CD AppProjects
+- name: Write Argo CD bootstrap AppProject
   ansible.builtin.template:
     src: argocd-projects.yaml.j2
     dest: /var/lib/rancher/rke2/server/manifests/argocd-projects.yaml
