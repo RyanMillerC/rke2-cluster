@@ -1,8 +1,8 @@
 #version=RHEL10
 # Kickstart for {{ inventory_hostname }} — minimum config only.
 # Scope: disk layout + whatever is needed for Ansible to get SSH + sudo access.
-# Everything else (chrony, firewalld, NetworkManager, subscription, iscsi/nfs
-# packages, RKE2 itself) is Ansible's job — see PLAN.md "Host Prep (RHEL)".
+# Everything else (chrony, firewalld, NetworkManager, iscsi/nfs packages, RKE2
+# itself) is Ansible's job — see PLAN.md "Host Prep (RHEL)".
 
 text
 lang en_US.UTF-8
@@ -20,6 +20,10 @@ bootloader --timeout=1
 network --device={{ nic_name }} --bootproto=dhcp --hostname={{ inventory_hostname }} --activate --onboot=yes
 
 timezone {{ timezone }} --utc
+
+# Register with Red Hat at install time. With a Boot ISO this also makes the
+# CDN the package source. Activation key, not a login: it can only register.
+rhsm --organization="{{ rhsm_org_id }}" --activation-key="{{ rhsm_activation_key }}"
 
 # SELinux enforcing from first boot — avoids a relabel-and-reboot cycle later
 selinux --enforcing

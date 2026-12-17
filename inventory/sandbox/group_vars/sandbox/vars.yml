@@ -24,6 +24,8 @@ ansible_ssh_common_args: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev
 # Secrets section.
 rhsm_username: REPLACED_BY_ANSIBLE_VAULT
 rhsm_password: REPLACED_BY_ANSIBLE_VAULT
+rhsm_org_id: REPLACED_BY_ANSIBLE_VAULT
+rhsm_activation_key: REPLACED_BY_ANSIBLE_VAULT
 
 ## RKE2
 
