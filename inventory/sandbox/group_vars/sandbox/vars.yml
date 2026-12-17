@@ -22,8 +22,6 @@ ansible_ssh_common_args: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev
 
 # Placeholders below are overridden by the vault - see the Bootstrap
 # Secrets section.
-rhsm_username: REPLACED_BY_ANSIBLE_VAULT
-rhsm_password: REPLACED_BY_ANSIBLE_VAULT
 rhsm_org_id: REPLACED_BY_ANSIBLE_VAULT
 rhsm_activation_key: REPLACED_BY_ANSIBLE_VAULT
 
@@ -66,7 +64,7 @@ argocd_git_repo_path: "bootstrap"
 
 # PLAN.md "Bootstrap Secrets" - the 3 pre-Vault secrets templated by
 # roles/bootstrap_secrets. No Ansible-vault-indicator prefix/indirection
-# here (unlike rhsm_username/rke2_token below) - everything in the vault is
+# here (unlike rke2_token below) - everything in the vault is
 # a secret now, so that prefix added nothing. Each name is instead prefixed
 # by the component that consumes it (vault_, synology_csi_, cert_manager_)
 # - "vault_" here means the Vault app, not Ansible Vault.

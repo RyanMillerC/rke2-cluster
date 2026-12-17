@@ -26,7 +26,7 @@ inventory and `group_vars`.
 - A vault at `~/ansible/rke2-cluster-vault.yml` (or pass `VAULT_FILE=<path>`),
   encrypted with that password. It is not in git; create it with
   `ansible-vault create` and define:
-  `rhsm_username`, `rhsm_password`, `rke2_token`,
+  `rhsm_org_id`, `rhsm_activation_key`, `rke2_token`,
   `vault_aws_kms_access_key_id`, `vault_aws_kms_secret_access_key`,
   `synology_csi_username`, `synology_csi_password`,
   `cert_manager_dns_aws_access_key_id`,

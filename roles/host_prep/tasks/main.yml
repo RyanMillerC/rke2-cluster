@@ -7,8 +7,8 @@
     fail_msg: "{{ item }} is still a placeholder - pass -e @<vault file>"
     quiet: true
   loop:
-    - rhsm_username
-    - rhsm_password
+    - rhsm_org_id
+    - rhsm_activation_key
 - import_tasks: subscription.yml
 - import_tasks: packages.yml
 - import_tasks: selinux.yml

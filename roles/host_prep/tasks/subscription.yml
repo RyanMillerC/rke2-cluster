@@ -1,7 +1,9 @@
 - name: Register with Red Hat Subscription Management
+  # The kickstart already registered the node, so this is a no-op there; it
+  # covers nodes that were installed some other way.
   # No auto_attach: RHEL 10 is Simple Content Access only - subscription-manager
   # has no "attach" subcommand anymore, registration alone grants repo access.
   community.general.redhat_subscription:
     state: present
-    username: "{{ rhsm_username }}"
-    password: "{{ rhsm_password }}"
+    org_id: "{{ rhsm_org_id }}"
+    activationkey: "{{ rhsm_activation_key }}"
