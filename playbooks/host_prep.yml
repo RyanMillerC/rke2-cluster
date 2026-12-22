@@ -1,5 +1,5 @@
 # Host Prep (RHEL) - gets nodes from "Ansible can reach it" (kickstart's job)
-# to "ready for RKE2 config". See PLAN.md "Host Prep (RHEL)".
+# to "ready for RKE2 config".
 #
 # Usage: ansible-playbook -i inventory/sandbox/hosts.yml playbooks/host_prep.yml -e @$HOME/ansible/rke2-cluster-vault.yml --vault-password-file ~/ansible/rke2-cluster-vault.pw
 

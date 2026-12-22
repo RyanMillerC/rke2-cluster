@@ -44,6 +44,11 @@ make configure       # Host Prep + RKE2 + Argo CD bootstrap, wait for Ready
 make kubeconfig      # fetch KUBECONFIG, pointed at the API VIP
 ```
 
+Add `ENV=guac` to act on the lab instead of the sandbox. To install a lab node,
+run `make kickstart-serve ENV=guac NODE=guac-3.taco.moe` on a RHEL host on the
+LAN, boot the node from the RHEL Boot ISO, and add the `inst.ks=` option it
+prints to the installer's kernel line.
+
 `sandbox-create` is **not** idempotent - it errors if the VMs already exist
 (run `make sandbox-delete` first for a clean rebuild). `configure` **is**
 idempotent - safe to rerun against a live cluster. A `config.yaml` change
@@ -57,7 +62,7 @@ cluster. Upgrades will go through `system-upgrade-controller` (not set up yet).
 - `hyperv/` - PowerShell scripts run on `beef.taco.moe` to create/delete the
   sandbox VMs
 - `kickstart/` - RHEL kickstart template and per-node rendered output,
-  delivered via OEMDRV
+  delivered on an OEMDRV disk (sandbox) or over HTTP (lab)
 - `inventory/sandbox/`, `inventory/guac/` - Ansible inventory and group/host
   vars for the `pico` and `guac` environments
 - `roles/`, `playbooks/` - Ansible: Host Prep, RKE2 Config, RKE2 Start, Argo

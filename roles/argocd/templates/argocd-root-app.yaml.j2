@@ -1,10 +1,10 @@
-# Managed by Ansible (roles/argocd) - the one root Application per PLAN.md
-# Build Sequence step 6 (app-of-apps). Everything under
+# Managed by Ansible (roles/argocd) - the one root Application
+# (app-of-apps). Everything under
 # argocd_git_repo_path in the GitOps repo should be further Application
-# manifests, one per PLAN.md sync-wave component - this root app just
+# manifests, one per sync-wave component - this root app just
 # applies whatever it finds there and lets each child's own sync-wave
-# annotation order the rest. kube-vip and Cilium are NOT synced from here -
-# PLAN.md "ARGO MUST NOT MANAGE".
+# annotation order the rest. kube-vip and Cilium are NOT synced from here:
+# Argo CD must not manage them.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

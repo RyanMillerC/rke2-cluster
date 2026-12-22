@@ -1,8 +1,8 @@
-# Argo CD bootstrap (PLAN.md Build Sequence step 6). Writes a HelmChart
+# Argo CD bootstrap. Writes a HelmChart
 # manifest (RKE2's own Helm controller installs Argo CD) plus the
 # bootstrap AppProject and one root Application into RKE2's server
-# manifests directory. Argo CD then takes over syncing everything else -
-# see PLAN.md's sync waves. Imported by cluster.yml as the last step of
+# manifests directory. Argo CD then takes over syncing everything else in
+# sync-wave order. Imported by cluster.yml as the last step of
 # `make configure` - writing the manifests is idempotent and safe even
 # before argocd_git_repo_url is set to a real repo; the root Application
 # just sits in a sync-error state until then.

@@ -1,4 +1,4 @@
-# Host Prep (RHEL) - see PLAN.md. Order matters: subscription must land
+# Host Prep (RHEL). Order matters: subscription must land
 # before any dnf install, and RKE2 install is last since it's the handoff
 # point to RKE2 Config (not this role's job).
 - name: Check secrets came from the vault

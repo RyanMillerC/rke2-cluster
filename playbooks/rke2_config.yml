@@ -1,6 +1,6 @@
-# RKE2 Config (PLAN.md) - writes server config, kube-vip static pod, and the
+# RKE2 Config - writes server config, kube-vip static pod, and the
 # Cilium HelmChartConfig override to disk, before RKE2's first start. Does
-# not start rke2-server; see PLAN.md Build Sequence step 4.
+# not start rke2-server; rke2_start.yml does.
 #
 # Usage: ansible-playbook -i inventory/sandbox/hosts.yml playbooks/rke2_config.yml -e @$HOME/ansible/rke2-cluster-vault.yml --vault-password-file ~/ansible/rke2-cluster-vault.pw
 

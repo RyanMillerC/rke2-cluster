@@ -1,4 +1,4 @@
-# Start the RKE2 cluster (PLAN.md Build Sequence steps 4-5). Two plays, run
+# Start the RKE2 cluster. Two plays, run
 # in order: the first server initializes the cluster, then servers 2 and 3
 # join through the API VIP (port 9345) once it exists.
 #

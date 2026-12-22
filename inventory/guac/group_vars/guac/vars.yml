@@ -4,8 +4,8 @@
 
 ## Host
 
-# `link` = whichever NIC has link (eno1 here; the second NIC has no cable).
-nic_name: link
+# The port with the cable; enp1s0 is unused.
+nic_name: eno1
 # Pins the install to the internal NVMe so the PiKVM virtual drive is never used.
 install_disk: nvme0n1
 domain: "taco.moe"

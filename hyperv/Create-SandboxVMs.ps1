@@ -2,8 +2,7 @@
 #Requires -Modules Hyper-V
 
 <#
-Creates the 3 sandbox VMs (pico-1/2/3) per PLAN.md's "Hyper-V VM Settings
-(Sandbox Only)" section: Generation 2, Secure Boot, 8 vCPU, 16GB fixed RAM,
+Creates the 3 sandbox VMs (pico-1/2/3): Generation 2, Secure Boot, 8 vCPU, 16GB fixed RAM,
 no automatic checkpoints, no time-sync integration service, external
 vSwitch with no VLAN tag, fixed static MAC per node (see $Macs below) so
 the UniFi DHCP reservations survive delete/recreate cycles.

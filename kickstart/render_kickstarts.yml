@@ -3,13 +3,22 @@
 # Runs entirely locally — the nodes aren't reachable yet, this just produces
 # the files to serve during OS install.
 #
-# Usage: ansible-playbook -i inventory/sandbox/hosts.yml kickstart/render_kickstarts.yml
+# Usage: ansible-playbook -i inventory/sandbox/hosts.yml kickstart/render_kickstarts.yml -e @$HOME/ansible/rke2-cluster-vault.yml --vault-password-file ~/ansible/rke2-cluster-vault.pw
 
 - name: Render per-node kickstart files
   hosts: rke2_cluster
   connection: local
   gather_facts: false
   tasks:
+    - name: Check secrets came from the vault
+      ansible.builtin.assert:
+        that: lookup('vars', item) != 'REPLACED_BY_ANSIBLE_VAULT'
+        fail_msg: "{{ item }} is still a placeholder - pass -e @<vault file>"
+        quiet: true
+      loop:
+        - rhsm_org_id
+        - rhsm_activation_key
+
     - name: Ensure rendered/ directory exists
       ansible.builtin.file:
         path: "{{ playbook_dir }}/rendered"
