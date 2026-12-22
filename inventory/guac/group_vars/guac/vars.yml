@@ -1,6 +1,6 @@
 ---
 # Lab environment (guac): 3 Beelink EQ mini PCs. Kickstart-only for now; the
-# RKE2 vars (api_vip, versions, bootstrap secrets) come when guac is built.
+# other RKE2 vars (api_vip, versions, bootstrap secrets) come when guac is built.
 
 ## Host
 
@@ -21,3 +21,9 @@ ansible_user: "{{ bootstrap_user }}"
 # Overridden by the vault.
 rhsm_org_id: REPLACED_BY_ANSIBLE_VAULT
 rhsm_activation_key: REPLACED_BY_ANSIBLE_VAULT
+
+## Per-cluster secrets, from the `guac` key in the vault
+
+rke2_token: "{{ guac.rke2_token }}"
+vault_aws_kms_access_key_id: "{{ guac.vault_aws_kms_access_key_id }}"
+vault_aws_kms_secret_access_key: "{{ guac.vault_aws_kms_secret_access_key }}"

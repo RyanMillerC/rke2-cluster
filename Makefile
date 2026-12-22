@@ -117,5 +117,4 @@ vault-init:
 	@test ! -e ${VAULT_FILE} || { echo "${VAULT_FILE} exists; use make vault-edit"; exit 1; }
 	@mkdir -p $(dir ${VAULT_FILE})
 	@test -e ${VAULT_PASS_FILE} || { umask 077; python3 -c 'import secrets;print(secrets.token_urlsafe(32))' > ${VAULT_PASS_FILE}; }
-	@printf '%s\n' $(foreach name,rhsm_org_id rhsm_activation_key rke2_token vault_aws_kms_access_key_id vault_aws_kms_secret_access_key synology_csi_username synology_csi_password cert_manager_dns_aws_access_key_id cert_manager_dns_aws_secret_access_key,'${name}: REPLACED_BY_ANSIBLE_VAULT') > ${VAULT_FILE}
-	ansible-vault encrypt ${VAULT_FILE} --vault-password-file ${VAULT_PASS_FILE}
+	ansible-vault encrypt vault.example.yml --output ${VAULT_FILE} --vault-password-file ${VAULT_PASS_FILE}

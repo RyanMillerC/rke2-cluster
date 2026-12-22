@@ -1,0 +1,26 @@
+---
+# Layout of the Ansible Vault file. Placeholders only, never real values.
+# `make vault-init` encrypts a copy of this outside git.
+
+## Shared by both clusters
+
+rhsm_org_id: REPLACED_BY_ANSIBLE_VAULT
+rhsm_activation_key: REPLACED_BY_ANSIBLE_VAULT
+synology_csi_username: REPLACED_BY_ANSIBLE_VAULT
+synology_csi_password: REPLACED_BY_ANSIBLE_VAULT
+cert_manager_dns_aws_access_key_id: REPLACED_BY_ANSIBLE_VAULT
+cert_manager_dns_aws_secret_access_key: REPLACED_BY_ANSIBLE_VAULT
+
+## Per cluster
+
+# Each inventory reads its own. Keep these names out of the top level: extra
+# vars win, so both clusters would use that one value.
+pico:
+  rke2_token: REPLACED_BY_ANSIBLE_VAULT
+  vault_aws_kms_access_key_id: REPLACED_BY_ANSIBLE_VAULT
+  vault_aws_kms_secret_access_key: REPLACED_BY_ANSIBLE_VAULT
+
+guac:
+  rke2_token: REPLACED_BY_ANSIBLE_VAULT
+  vault_aws_kms_access_key_id: REPLACED_BY_ANSIBLE_VAULT
+  vault_aws_kms_secret_access_key: REPLACED_BY_ANSIBLE_VAULT
