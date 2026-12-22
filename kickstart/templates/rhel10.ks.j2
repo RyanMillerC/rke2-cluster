@@ -55,12 +55,11 @@ python3
 openssh-server
 %end
 
-# Passwordless sudo for both users, so Ansible's `become` doesn't need
+# Passwordless sudo for wheel (both users), so Ansible's `become` doesn't need
 # an interactive password.
 %post
-echo "{{ bootstrap_user }} ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/{{ bootstrap_user }}
-echo "claude ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/claude
-chmod 440 /etc/sudoers.d/{{ bootstrap_user }} /etc/sudoers.d/claude
+echo "%wheel ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/wheel
+chmod 440 /etc/sudoers.d/wheel
 %end
 
 reboot
