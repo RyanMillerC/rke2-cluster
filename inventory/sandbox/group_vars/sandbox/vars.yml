@@ -19,8 +19,7 @@ ansible_ssh_common_args: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev
 
 ## Subscription (RHSM)
 
-# Placeholders below are overridden by the vault - see the Bootstrap
-# Secrets section.
+# Overridden by the vault.
 rhsm_org_id: REPLACED_BY_ANSIBLE_VAULT
 rhsm_activation_key: REPLACED_BY_ANSIBLE_VAULT
 
@@ -57,18 +56,12 @@ argocd_git_repo_path: "bootstrap"
 
 ## Bootstrap Secrets
 
-# The 3 pre-Vault secrets templated by
-# roles/bootstrap_secrets. No Ansible-vault-indicator prefix/indirection
-# here - everything in the vault is
-# a secret now, so that prefix added nothing. Each name is instead prefixed
-# by the component that consumes it (vault_, synology_csi_, cert_manager_)
-# - "vault_" here means the Vault app, not Ansible Vault.
-#
-# Placeholders below are overridden by the real values in the vault, which
-# is not in git (see README). It is passed with `-e @<file>`, and extra vars
-# take precedence over inventory vars. Values that differ per cluster are read
-# from the `pico` key instead. The cert-manager namespace is
-# provisional - finalize it when that wave is built in rke2-gitops.
+# The 3 pre-Vault secrets templated by roles/bootstrap_secrets. Values come
+# from the `pico` key in the vault, which is not in git (see README) and is
+# passed with `-e @<file>`. Each name is prefixed by the component that
+# consumes it - "vault_" here means the Vault app, not Ansible Vault. The
+# cert-manager namespace is provisional - finalize it when that wave is built
+# in rke2-gitops.
 
 # Vault (AWS KMS auto-unseal) - Ansible-forever, never hands off to ESO.
 vault_namespace: vault
@@ -79,11 +72,11 @@ vault_aws_kms_secret_access_key: "{{ pico.vault_aws_kms_secret_access_key }}"
 synology_csi_namespace: synology-csi
 synology_csi_host: nas.taco.moe
 synology_csi_port: 5001
-synology_csi_username: REPLACED_BY_ANSIBLE_VAULT
-synology_csi_password: REPLACED_BY_ANSIBLE_VAULT
+synology_csi_username: "{{ pico.synology_csi_username }}"
+synology_csi_password: "{{ pico.synology_csi_password }}"
 
 # cert-manager (Route53 creds for DNS-01, public taco.moe zone) - genesis
 # only, hands off to ESO once it exists.
 cert_manager_namespace: cert-manager
-cert_manager_dns_aws_access_key_id: REPLACED_BY_ANSIBLE_VAULT
-cert_manager_dns_aws_secret_access_key: REPLACED_BY_ANSIBLE_VAULT
+cert_manager_dns_aws_access_key_id: "{{ pico.cert_manager_dns_aws_access_key_id }}"
+cert_manager_dns_aws_secret_access_key: "{{ pico.cert_manager_dns_aws_secret_access_key }}"

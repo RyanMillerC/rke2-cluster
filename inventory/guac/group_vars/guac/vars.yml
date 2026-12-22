@@ -27,3 +27,7 @@ rhsm_activation_key: REPLACED_BY_ANSIBLE_VAULT
 rke2_token: "{{ guac.rke2_token }}"
 vault_aws_kms_access_key_id: "{{ guac.vault_aws_kms_access_key_id }}"
 vault_aws_kms_secret_access_key: "{{ guac.vault_aws_kms_secret_access_key }}"
+synology_csi_username: "{{ guac.synology_csi_username }}"
+synology_csi_password: "{{ guac.synology_csi_password }}"
+cert_manager_dns_aws_access_key_id: "{{ guac.cert_manager_dns_aws_access_key_id }}"
+cert_manager_dns_aws_secret_access_key: "{{ guac.cert_manager_dns_aws_secret_access_key }}"
