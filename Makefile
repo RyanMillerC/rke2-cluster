@@ -3,6 +3,7 @@ SSH := ssh -o RemoteCommand=none ${HOST}
 REMOTE_TMP := C:\Users\Ryan\AppData\Local\Temp\rke2-sandbox
 VAULT_PASS_FILE := ${HOME}/ansible/rke2-cluster-vault.pw
 VAULT_FILE := ${HOME}/ansible/rke2-cluster-vault.yml
+ENV := sandbox
 
 .PHONY: help
 help:
@@ -11,27 +12,30 @@ help:
 	@echo "   HOST:            ${HOST}"
 	@echo "   VAULT_PASS_FILE: ${VAULT_PASS_FILE}"
 	@echo "   VAULT_FILE:      ${VAULT_FILE}"
+	@echo "   ENV:             ${ENV} (sandbox or guac; used by render-kickstarts)"
 	@echo
 	@echo "========================================================================================="
 	@echo
 	@echo "=== COMMANDS ============================================================================"
 	@echo
 	@echo "make help              - Show this message"
-	@echo "make render-kickstarts - Render per-node kickstart files from inventory"
+	@echo "make render-kickstarts - Render per-node kickstart files from inventory/ENV and the vault"
 	@echo "make sandbox-create    - Create and start the pico-1/2/3 sandbox VMs on HOST"
 	@echo "make sandbox-delete    - Tear down the pico-1/2/3 sandbox VMs and their VHDs"
 	@echo "make sandbox-wait      - Block until all 3 sandbox nodes answer SSH"
 	@echo "make configure         - Configure the OS, RKE2, and Argo CD end-to-end on the sandbox nodes (idempotent)"
 	@echo "make cluster-wait      - Block until all RKE2 nodes report Ready"
 	@echo "make kubeconfig        - Fetch KUBECONFIG, pointed at the API VIP"
+	@echo "make vault-init        - Create a placeholder vault if none exists (swap in real values with vault-edit)"
 	@echo "make vault-edit        - Edit the encrypted Ansible Vault file"
 	@echo
 	@echo "========================================================================================="
 
-# Render per-node kickstart files from inventory
+# Render per-node kickstart files from inventory/ENV, with secrets from the
+# vault. Output is gitignored: it holds the activation key.
 .PHONY: render-kickstarts
 render-kickstarts:
-	ansible-playbook -i inventory/sandbox/hosts.yml kickstart/render_kickstarts.yml
+	ansible-playbook -i inventory/${ENV}/hosts.yml kickstart/render_kickstarts.yml -e @${VAULT_FILE} --vault-password-file ${VAULT_PASS_FILE}
 
 # Create and start the pico-1/2/3 sandbox VMs on HOST, then block until
 # they answer SSH - a VM existing isn't the same as Ansible being able to
@@ -92,3 +96,13 @@ kubeconfig:
 .PHONY: vault-edit
 vault-edit:
 	ansible-vault edit ${VAULT_FILE} --vault-password-file ${VAULT_PASS_FILE}
+
+# Create a vault full of placeholder values (not secrets) so rendering and
+# dry runs work before the real one exists. Refuses to touch an existing vault.
+.PHONY: vault-init
+vault-init:
+	@test ! -e ${VAULT_FILE} || { echo "${VAULT_FILE} exists; use make vault-edit"; exit 1; }
+	@mkdir -p $(dir ${VAULT_FILE})
+	@test -e ${VAULT_PASS_FILE} || { umask 077; python3 -c 'import secrets;print(secrets.token_urlsafe(32))' > ${VAULT_PASS_FILE}; }
+	@printf '%s\n' $(foreach name,rhsm_org_id rhsm_activation_key rke2_token vault_aws_kms_access_key_id vault_aws_kms_secret_access_key synology_csi_username synology_csi_password cert_manager_dns_aws_access_key_id cert_manager_dns_aws_secret_access_key,'${name}: PLACEHOLDER') > ${VAULT_FILE}
+	ansible-vault encrypt ${VAULT_FILE} --vault-password-file ${VAULT_PASS_FILE}

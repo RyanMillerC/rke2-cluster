@@ -1,0 +1,23 @@
+---
+# Lab environment (guac): 3 Beelink EQ mini PCs. Kickstart-only for now; the
+# RKE2 vars (api_vip, versions, bootstrap secrets) come when guac is built.
+
+## Host
+
+# `link` = whichever NIC has link (eno1 here; the second NIC has no cable).
+nic_name: link
+# Pins the install to the internal NVMe so the PiKVM virtual drive is never used.
+install_disk: nvme0n1
+domain: "taco.moe"
+timezone: UTC
+
+bootstrap_user: ryan
+bootstrap_user_ssh_pubkey: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC1uFSEio4vE367ne7R29g9InH4sqKTgvByJqbegQ2ZSzE7TiijH4pC3N8Zz6tR4DNPU7zRdNkcPwMpNByaqFQbu22YsYQYe01G2uQvMpc/PzroWlN0F/Xh7b69Fv1Thk/FlCFE2iMZ0yjSu7wxthrcCdj4w/SWB3/SC0fODoMEWy7Df7mjCXhGdMVfhHN1S+fPuBgo2UWFNmAmDrT1nct39bA71B+s9VrVj23Q076FiLthhj7rqtMJU9uGM04QHquK+syMMHlf0clSassw+snNEw5V2jI3f5/xRhLQEIfACRYUZTkRNFdXLCohHz1/iD0IY7OyK0q9uW+c62mZZV9/CIcGYVE2T9xlSIkYYfJ65pJWAQwNIU11bd6kwXVhIacM8rnJFt/meMdgnUDNCYDPDoiOKryVkIRsTbs150xhncUUHJoNekqV8yWjV8U6+2F1+P538ndZ63VXW6M12gu+LjDhF9qnoOPGeSc1t+oG8ilWR/RSOHfaJ8v2bwPmoOzcERD9dKsTr/U+UzULK+sEg/PMlH2aWQgNm3Bw6UOb3YQ5CW+7b61pzVmEANecufEg2YgVSp/HkAG0t7iCIX4ZeciOH23aC+AffBRKal+PTUGU2vX7v5nhHV2zGIHKO04E58NPdAaK+mkQF/HNbalqI7UJ3IxMfVTXCpFlQMsaTQ== ryan@taco.moe"
+claude_user_ssh_pubkey: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHQ4RzUyZUHTmuOX4SbGYGfW+zlH5W04t6m7N/R2t/6R claude@claude.taco.moe"
+ansible_user: "{{ bootstrap_user }}"
+
+## Subscription (RHSM)
+
+# Overridden by the vault.
+rhsm_org_id: REPLACED_BY_ANSIBLE_VAULT
+rhsm_activation_key: REPLACED_BY_ANSIBLE_VAULT

@@ -13,9 +13,10 @@ everything Argo CD deploys on top (platform config and apps).
 | **Cluster nickname** | `pico` | `guac` |
 | **Hosts** | 3x Hyper-V VMs | 3x Beelink EQR5 |
 
-Only `pico` (sandbox) is built today; `guac` (the real Beelink hardware) is
-unstarted. Both are meant to come from the same roles with per-environment
-inventory and `group_vars`.
+Only `pico` (sandbox) is built today. `guac` (the real Beelink hardware) has an
+inventory for kickstarts only (`make render-kickstarts ENV=guac`); the rest is
+unstarted. Both come from the same roles with per-environment inventory and
+`group_vars`.
 
 ## Prerequisites
 
@@ -25,7 +26,8 @@ inventory and `group_vars`.
   `VAULT_PASS_FILE=<path>` to `make`)
 - A vault at `~/ansible/rke2-cluster-vault.yml` (or pass `VAULT_FILE=<path>`),
   encrypted with that password. It is not in git; create it with
-  `ansible-vault create` and define:
+  `ansible-vault create` (or `make vault-init` for a placeholder one) and
+  define:
   `rhsm_org_id`, `rhsm_activation_key`, `rke2_token`,
   `vault_aws_kms_access_key_id`, `vault_aws_kms_secret_access_key`,
   `synology_csi_username`, `synology_csi_password`,
@@ -56,8 +58,8 @@ cluster. Upgrades will go through `system-upgrade-controller` (not set up yet).
   sandbox VMs
 - `kickstart/` - RHEL kickstart template and per-node rendered output,
   delivered via OEMDRV
-- `inventory/sandbox/` - Ansible inventory and group/host vars for the `pico`
-  environment
+- `inventory/sandbox/`, `inventory/guac/` - Ansible inventory and group/host
+  vars for the `pico` and `guac` environments
 - `roles/`, `playbooks/` - Ansible: Host Prep, RKE2 Config, RKE2 Start, Argo
   CD bootstrap
 - `Makefile` - the only interface meant for day-to-day use; wraps the above
